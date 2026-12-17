@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import { FaEnvelope, FaPhoneAlt, FaLinkedin, FaGithub, FaPaperPlane, FaMapMarkerAlt, FaCheckCircle } from 'react-icons/fa';
 import './Contact.css';
 
@@ -37,17 +38,51 @@ const contactCards = [
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Pre-fill mailto link with message
-    const subject = encodeURIComponent(formData.subject || 'Portfolio Inquiry');
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:avinashraju815@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 6000);
+    setError('');
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_j7e5wve';
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!templateId || !publicKey) {
+      setError('Email service is not configured yet. Please try the direct email link.');
+      return;
+    }
+
+    try {
+      setIsSending(true);
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: formData.name,
+          email: formData.email,
+          user_name: formData.name,
+          user_email: formData.email,
+          from_name: formData.name,
+          from_email: formData.email,
+          reply_to: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          to_email: 'avinashraju815@gmail.com',
+          recipient_email: 'avinashraju815@gmail.com',
+        },
+        { publicKey }
+      );
+
+      setSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (sendError) {
+      setError(sendError?.text || 'Unable to send message right now. Please try the direct email link.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -134,8 +169,8 @@ export default function Contact() {
             {submitted ? (
               <div className="space-contact__success">
                 <FaCheckCircle className="space-contact__success-icon" />
-                <h4>Dispatch Prepared!</h4>
-                <p>Opening your default mail client to transmit...</p>
+                <h4>Message Sent!</h4>
+                <p>Thanks for reaching out. I will get back to you soon.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-contact__form">
@@ -143,6 +178,7 @@ export default function Contact() {
                   <div className="space-contact__field">
                     <label>Your Name</label>
                     <input
+                      name="from_name"
                       type="text"
                       required
                       placeholder="e.g. John Smith"
@@ -153,6 +189,7 @@ export default function Contact() {
                   <div className="space-contact__field">
                     <label>Email Address</label>
                     <input
+                      name="from_email"
                       type="email"
                       required
                       placeholder="john@example.com"
@@ -165,6 +202,7 @@ export default function Contact() {
                 <div className="space-contact__field">
                   <label>Subject</label>
                   <input
+                    name="subject"
                     type="text"
                     required
                     placeholder="PHP Backend Developer Inquiry"
@@ -176,6 +214,7 @@ export default function Contact() {
                 <div className="space-contact__field">
                   <label>Message</label>
                   <textarea
+                    name="message"
                     rows={4}
                     required
                     placeholder="Describe your project, role, or collaboration idea..."
@@ -184,9 +223,11 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="space-contact__submit-btn">
+                {error && <p className="space-contact__error">{error}</p>}
+
+                <button type="submit" className="space-contact__submit-btn" disabled={isSending}>
                   <FaPaperPlane size={14} />
-                  <span>Transmit Message</span>
+                  <span>{isSending ? 'Transmitting...' : 'Transmit Message'}</span>
                 </button>
               </form>
             )}
