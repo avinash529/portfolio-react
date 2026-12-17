@@ -3,127 +3,30 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HiSparkles } from 'react-icons/hi2';
 import './Skills.css';
 
-const categories = ['All', 'Backend', 'Database', 'Frontend', 'DevOps & Tools'];
+const categories = ['All', 'Backend', 'Frontend', 'Database', 'Tools & Deployment', 'Mobile'];
 
 const skillsData = [
-  // Backend
-  {
-    name: 'PHP',
-    category: 'Backend',
-    level: 'Core Expertise (4+ yrs)',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg',
-    highlight: true,
-  },
-  {
-    name: 'CodeIgniter 4',
-    category: 'Backend',
-    level: 'Advanced Architecture',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/codeigniter/codeigniter-plain.svg',
-    highlight: true,
-  },
-  {
-    name: 'CodeIgniter 3',
-    category: 'Backend',
-    level: 'Enterprise Legacy & Migration',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/codeigniter/codeigniter-plain.svg',
-    highlight: true,
-  },
-  {
-    name: 'Laravel',
-    category: 'Backend',
-    level: 'REST APIs & MVC',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg',
-    highlight: true,
-  },
-  {
-    name: 'Python',
-    category: 'Backend',
-    level: 'Scripting & Automation',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
-  },
-  {
-    name: 'Django',
-    category: 'Backend',
-    level: 'Full Stack Apps',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg',
-  },
-  // Database
-  {
-    name: 'MySQL',
-    category: 'Database',
-    level: 'Indexing & Complex Queries',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
-    highlight: true,
-  },
-  {
-    name: 'MSSQL',
-    category: 'Database',
-    level: 'Stored Procedures & Optimization',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg',
-  },
-  // Frontend
-  {
-    name: 'JavaScript',
-    category: 'Frontend',
-    level: 'ES6+, Async, DOM',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
-  },
-  {
-    name: 'React',
-    category: 'Frontend',
-    level: 'Hooks, Component Architecture',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
-  },
-  {
-    name: 'HTML5',
-    category: 'Frontend',
-    level: 'Semantic Web',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
-  },
-  {
-    name: 'CSS3',
-    category: 'Frontend',
-    level: 'Responsive & Animations',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
-  },
-  {
-    name: 'Bootstrap',
-    category: 'Frontend',
-    level: 'Rapid Dashboard UI',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
-  },
-  // DevOps & Tools
-  {
-    name: 'Linux',
-    category: 'DevOps & Tools',
-    level: 'Server Config & CLI',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg',
-    highlight: true,
-  },
-  {
-    name: 'Git',
-    category: 'DevOps & Tools',
-    level: 'Branching & Collaboration',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
-  },
-  {
-    name: 'GitHub',
-    category: 'DevOps & Tools',
-    level: 'CI/CD & Open Source',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
-  },
-  {
-    name: 'GitLab & SVN',
-    category: 'DevOps & Tools',
-    level: 'Enterprise Version Control',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg',
-  },
-  {
-    name: 'AWS EC2',
-    category: 'DevOps & Tools',
-    level: 'Cloud Deployment',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg',
-  },
+  { name: 'PHP', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', highlight: true },
+  { name: 'Laravel', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg', highlight: true },
+  { name: 'CodeIgniter', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/codeigniter/codeigniter-plain.svg', highlight: true },
+  { name: 'Python', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+  { name: 'Django', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg' },
+  { name: 'Django REST Framework', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg' },
+  { name: 'REST APIs', category: 'Backend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg' },
+  { name: 'JavaScript', category: 'Frontend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
+  { name: 'React', category: 'Frontend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+  { name: 'HTML', category: 'Frontend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+  { name: 'CSS', category: 'Frontend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+  { name: 'Bootstrap', category: 'Frontend', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg' },
+  { name: 'MySQL', category: 'Database', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', highlight: true },
+  { name: 'Microsoft SQL Server', category: 'Database', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg' },
+  { name: 'SQLite', category: 'Database', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg' },
+  { name: 'Git', category: 'Tools & Deployment', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
+  { name: 'GitHub', category: 'Tools & Deployment', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg' },
+  { name: 'Postman', category: 'Tools & Deployment', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg' },
+  { name: 'AWS EC2', category: 'Tools & Deployment', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+  { name: 'Linux', category: 'Tools & Deployment', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
+  { name: 'Flutter', category: 'Mobile', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg' },
 ];
 
 const Skills = () => {
@@ -163,7 +66,7 @@ const Skills = () => {
           <div className="space-skills__welcome-box">
             <HiSparkles className="space-skills__welcome-icon" />
             <span className="space-skills__welcome-text">
-              Think better with Modern Architecture
+              Backend-focused, full-stack experience
             </span>
           </div>
         </motion.div>
@@ -176,8 +79,8 @@ const Skills = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          Making apps with{' '}
-          <span className="space-skills__title-gradient">modern technologies.</span>
+          Tools for{' '}
+          <span className="space-skills__title-gradient">building web and mobile apps.</span>
         </motion.h2>
 
         <motion.p
@@ -187,8 +90,7 @@ const Skills = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          High-performance tech stack engineered for enterprise stability,
-          scalability, and zero downtime.
+          Core PHP and Laravel experience, supported by practical full-stack work across web, APIs, databases, and mobile.
         </motion.p>
 
         {/* Category Filters */}
@@ -243,7 +145,6 @@ const Skills = () => {
                   />
                 </div>
                 <h3 className="space-skill-card__name">{skill.name}</h3>
-                <span className="space-skill-card__level">{skill.level}</span>
                 <div className="space-skill-card__badge">{skill.category}</div>
               </motion.div>
             ))}

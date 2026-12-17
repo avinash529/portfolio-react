@@ -48,8 +48,8 @@ const contactLinks = [
 
 const stats = [
   { value: '4+', label: 'Years Experience', numericTarget: 4, suffix: '+' },
-  { value: '4+', label: 'Production Systems', numericTarget: 4, suffix: '+' },
-  { value: 'CI 3/4', label: 'Core Framework', numericTarget: null, suffix: '' },
+  { value: 'PHP', label: 'Backend Focus', numericTarget: null, suffix: '' },
+  { value: 'Full Stack', label: 'Web & Mobile', numericTarget: null, suffix: '' },
 ];
 
 const useCountUp = (target, duration = 1500) => {
@@ -123,7 +123,7 @@ const experienceTimeline = [
   },
   {
     period: 'Nov 2024 – Aug 2025',
-    role: 'PHP Developer',
+    role: 'Senior PHP Developer',
     company: 'YUYI Technology',
     tag: 'Full-time',
     color: '#818cf8',
@@ -217,17 +217,14 @@ const About = () => {
 
             <div className="space-about__bio">
               <p>
-                I'm a PHP developer with <strong>4+ years of hands-on experience</strong>{' '}
-                building production-grade web applications. My core strength lies in{' '}
-                <span className="space-about__accent">CodeIgniter (CI 3 &amp; CI 4)</span>{' '}
-                where I've architected backend systems handling enterprise business
-                logic, invoices, candidate pipelines, and laboratory workflows at scale.
+                I'm a <strong>Senior PHP Developer</strong> with approximately four years of{' '}
+                development experience. My primary skills are{' '}
+                <span className="space-about__accent"> PHP, Laravel, CodeIgniter, MySQL, JavaScript, and React</span>.
+                I focus on backend development and also build full-stack web and mobile applications.
               </p>
               <p>
-                I also specialize in <span className="space-about__accent">Laravel</span>,{' '}
-                MySQL optimization, and modern frontend tools like React. I pride myself
-                on crafting clean, secure, maintainable code that delivers real-world
-                reliability.
+                My additional project experience includes Python, Django, Django REST Framework,
+                Flutter, REST APIs, AWS EC2, Linux, Git, and GitHub. I hold a Diploma in Computer Engineering.
               </p>
             </div>
 

@@ -101,8 +101,8 @@ export default function Contact() {
             Let's <span className="space-contact__title-gradient">Connect</span>
           </h2>
           <p className="space-contact__subtitle">
-            Available for full-time Senior PHP Developer positions, backend architecture
-            consulting, and enterprise web solutions.
+            Available for Senior PHP Developer opportunities and backend-focused,
+            full-stack web development work.
           </p>
         </motion.div>
 

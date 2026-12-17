@@ -37,7 +37,7 @@ const Hero = () => {
             >
               <HiSparkles className="space-hero__welcome-icon" />
               <span className="space-hero__welcome-text">
-                Fullstack PHP &amp; Backend Architect Portfolio
+                Senior PHP Developer · Backend focused · Full stack capable
               </span>
             </motion.div>
 
@@ -48,9 +48,9 @@ const Hero = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Providing{' '}
-              <span className="space-hero__gradient-text">the best backend</span>{' '}
-              &amp; system architecture experience.
+              Building reliable{' '}
+              <span className="space-hero__gradient-text">backend applications</span>{' '}
+              with full-stack experience.
             </motion.h1>
 
             {/* Subtitle with TypeWriter */}
@@ -63,9 +63,9 @@ const Hero = () => {
               <TypeWriter
                 words={[
                   'Senior PHP Developer',
-                  'CodeIgniter 4 / 3 Specialist',
-                  'Backend Architect',
-                  'Laravel & REST API Engineer',
+                  'PHP · Laravel · CodeIgniter',
+                  'MySQL · REST APIs · Linux',
+                  'JavaScript · React · Flutter',
                 ]}
                 speed={90}
               />
@@ -78,10 +78,10 @@ const Hero = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              Hi, I'm <strong className="text-white">Avinash Raju</strong> — 4+ years
-              architecting production-grade backend systems, enterprise ERPs, and
-              high-throughput web platforms with PHP, CodeIgniter, Laravel, and MySQL.
-              Based in Kochi, India.
+              Hi, I'm <strong className="text-white">Avinash Raju</strong>, a Senior PHP Developer
+              with approximately four years of experience. I focus on backend development
+              with PHP, Laravel, CodeIgniter, and MySQL, with full-stack experience across
+              JavaScript, React, Python, Django, and Flutter. Based in Kochi, India.
             </motion.p>
 
             {/* Metric Badges */}
@@ -96,12 +96,12 @@ const Hero = () => {
                 <span className="space-hero__metric-lbl">Years Exp</span>
               </div>
               <div className="space-hero__metric-pill">
-                <span className="space-hero__metric-num">4+</span>
-                <span className="space-hero__metric-lbl">Live Production Apps</span>
+                <span className="space-hero__metric-num">PHP</span>
+                <span className="space-hero__metric-lbl">Backend Focus</span>
               </div>
               <div className="space-hero__metric-pill">
-                <span className="space-hero__metric-num">CI 3/4</span>
-                <span className="space-hero__metric-lbl">Core Mastery</span>
+                <span className="space-hero__metric-num">Full Stack</span>
+                <span className="space-hero__metric-lbl">Web &amp; Mobile</span>
               </div>
             </motion.div>
 

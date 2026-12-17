@@ -17,43 +17,44 @@ export default function Footer() {
               <span className="space-footer__brand-title">Avinash Raju</span>
             </div>
             <p className="space-footer__brand-desc">
-              Senior PHP Developer &amp; Backend Architect specializing in CodeIgniter,
-              Laravel, MySQL, and scalable web platforms. Based in Kochi, India.
+              Senior PHP Developer focused on backend development with PHP, Laravel,
+              CodeIgniter, and MySQL, with full-stack experience across web and mobile.
+              Based in Kochi, India.
             </p>
           </div>
 
-          {/* Column 2: Community & Code */}
+          {/* Column 2: Selected Project Repositories */}
           <div className="space-footer__col">
-            <h4 className="space-footer__col-title">Community &amp; Code</h4>
+            <h4 className="space-footer__col-title">Selected Projects</h4>
             <ul className="space-footer__links">
               <li>
                 <a
-                  href="https://github.com/avinash529"
+                  href="https://github.com/avinash529/mini-erp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="space-footer__link"
                 >
-                  <FaGithub /> GitHub Repositories
+                  <FaGithub /> Mini ERP
                 </a>
               </li>
               <li>
                 <a
-                  href="https://github.com/avinash529/quiz-app"
+                  href="https://github.com/avinash529/spice-basket"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="space-footer__link"
                 >
-                  Quiz App (AWS Live)
+                  <FaGithub /> Spice Basket
                 </a>
               </li>
               <li>
                 <a
-                  href="https://github.com/avinash529/code360"
+                  href="https://github.com/avinash529/lead-management"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="space-footer__link"
                 >
-                  Code360 Developer Platform
+                  <FaGithub /> Lead Management System
                 </a>
               </li>
             </ul>
