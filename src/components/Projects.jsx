@@ -1,81 +1,110 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt, FaCode, FaCheck } from 'react-icons/fa';
 import './Projects.css';
 
 const projects = [
   {
-    id: 'mini-erp',
-    title: 'Mini ERP',
-    description:
-      'A Laravel application for inventory and purchase order workflows, supported by a Sanctum-secured REST API.',
+    id: 'lead-management',
+    title: 'Lead Management',
+    description: 'A Laravel and Blade web application for tracking and managing leads.',
     features: [
-      'Inventory and low-stock tracking',
-      'Purchase orders with receiving and stock updates',
-      'REST API, authentication, and backend tests',
+      'Lead tracking workflows',
     ],
-    tags: ['PHP', 'Laravel', 'MySQL', 'REST API'],
-    github: 'https://github.com/avinash529/mini-erp',
+    tags: ['PHP', 'Laravel', 'Blade'],
+    github: 'https://github.com/avinash529/lead-management',
     color: '#38bdf8',
   },
   {
-    id: 'product-mart',
-    title: 'Product Mart',
-    description:
-      'A hotel supply marketplace with a Django REST backend and a Flutter Android application.',
+    id: 'ncc-nss-cadet-management',
+    title: 'NCC & NSS Cadet Management',
+    description: 'A Django application for managing college cadet records and activities.',
     features: [
-      'Backend API development',
-      'Authentication and role-based permissions',
-      'MySQL data layer and Flutter app integration',
-      'AWS deployment preparation',
+      'Cadet records and announcements',
+      'Activities and training management',
     ],
-    tags: ['Python', 'Django', 'Django REST Framework', 'MySQL', 'Flutter'],
+    tags: ['Python', 'Django'],
     color: '#a855f7',
   },
   {
-    id: 'spice-basket',
-    title: 'Spice Basket',
-    description:
-      'A Laravel e-commerce storefront with product, customer, and order workflows for a Kerala spices business.',
+    id: 'farm-management',
+    title: 'Farm Management',
+    description: 'A Django application for coordinating farm operations and resources.',
     features: [
-      'Product catalogue and administration',
-      'Shopping cart, checkout, and order management',
-      'Database-backed customer and inventory flows',
+      'Crop and livestock management',
+      'Inventory, field mapping, and resource allocation',
     ],
-    tags: ['Laravel', 'Blade', 'MySQL', 'E-commerce'],
-    github: 'https://github.com/avinash529/spice-basket',
+    tags: ['Python', 'Django'],
     color: '#f59e0b',
   },
   {
-    id: 'lead-management',
-    title: 'Lead Management System',
-    description:
-      'A Laravel application for managing leads, access roles, reporting, and status history.',
+    id: 'quiz-app',
+    title: 'Quiz App',
+    description: 'A Laravel quiz application listed in the CV as an additional GitHub project.',
     features: [
-      'Authentication and admin/user roles',
-      'Lead workflows, filtering, and history',
-      'Excel import/export and dashboard reporting',
+      'Laravel web application',
     ],
-    tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript'],
-    github: 'https://github.com/avinash529/lead-management',
+    tags: ['PHP', 'Laravel'],
+    github: 'https://github.com/avinash529/quiz-app',
     color: '#f43f5e',
   },
   {
-    id: 'mistygo',
-    title: 'MistyGo',
-    description:
-      'An ongoing application project involving Django backend services and a Flutter Android application.',
+    id: 'blog-app',
+    title: 'Blog App',
+    description: 'A Laravel blog application listed in the CV as an additional GitHub project.',
     features: [
-      'Backend development and API integration',
-      'Android application development',
-      'Application release and deployment work',
+      'Laravel web application',
     ],
-    tags: ['Django', 'Flutter', 'MySQL'],
-    status: 'In progress',
+    tags: ['PHP', 'Laravel'],
+    github: 'https://github.com/avinash529/blog-app',
     color: '#10b981',
   },
 ];
 
+const companyProjects = [
+  {
+    company: 'Yuyi Technology and Management Services Pvt. Ltd.',
+    period: 'Nov 2024 – Aug 2025',
+    color: '#818cf8',
+    projects: [
+      {
+        id: 'jobstars-dashboard',
+        title: 'Jobstars Administrative Dashboard',
+        description: 'An admin dashboard used by HR and recruitment teams to manage candidates and invoices.',
+        features: ['Built candidate and invoice management modules', 'Implemented CRUD workflows, reporting and role-based access', 'Added dynamic forms and optimised slow database queries'],
+        tags: ['CodeIgniter 4', 'MySQL', 'Bootstrap 5', 'Linux'],
+      },
+    ],
+  },
+  {
+    company: 'Megatrend Knowledge Management Systems',
+    period: 'Apr 2022 – Oct 2024',
+    color: '#a855f7',
+    projects: [
+      {
+        id: 'will-system',
+        title: 'Will System',
+        description: 'A web based Will Management System covering users, documents, beneficiaries and workflow management.',
+        features: ['Developed and maintained core management workflows', 'Designed and tuned MS SQL Server schemas', 'Built reusable MVC components and collaborated with analysts and QA'],
+        tags: ['PHP', 'CodeIgniter 4', 'MS SQL Server', 'Bootstrap', 'jQuery'],
+      },
+      {
+        id: 'elms',
+        title: 'ELMS · Spices Board of India',
+        description: 'Laboratory testing software used by registered exporters and institutions.',
+        features: ['Worked on the platform from June to August 2022'],
+        tags: ['PHP', 'CodeIgniter 3', 'MySQL', 'Bootstrap'],
+      },
+      {
+        id: 'farelabs',
+        title: 'FARELABS',
+        description: 'A project involving application development and database work.',
+        features: ['Contributed to application development and database work'],
+        tags: ['PHP', 'CodeIgniter 4', 'MS SQL Server', 'Bootstrap'],
+      },
+    ],
+  },
+];
 function ProjectCard({ project, index }) {
   return (
     <motion.article
@@ -93,7 +122,7 @@ function ProjectCard({ project, index }) {
 
       <div className="space-project-card__header">
         <span className="space-project-card__type-badge" style={{ borderColor: project.color, color: project.color }}>
-          <FaCode size={10} /> Selected project
+          <FaCode size={10} aria-hidden="true" /> <span>Selected project</span>
         </span>
         {project.status && (
           <span className={`space-project-card__status ${project.status === 'In progress' ? 'space-project-card__status--active' : ''}`}>
@@ -120,11 +149,14 @@ function ProjectCard({ project, index }) {
         ))}
       </div>
 
-      {project.github && (
+      {(project.github || project.website) && (
         <div className="space-project-card__footer">
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="space-project-card__link-btn">
-            <FaGithub /> <span>View on GitHub</span> <FaExternalLinkAlt size={11} />
-          </a>
+          {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="space-project-card__link-btn">
+            <FaGithub aria-hidden="true" /> <span>GitHub</span> <FaExternalLinkAlt size={11} aria-hidden="true" />
+          </a>}
+          {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer" className="space-project-card__link-btn">
+            <FaExternalLinkAlt aria-hidden="true" /> <span>Live website</span> <FaExternalLinkAlt size={11} aria-hidden="true" />
+          </a>}
         </div>
       )}
     </motion.article>
@@ -143,20 +175,40 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
         >
           <span className="space-projects__pill">Selected Work</span>
-          <h2 className="space-projects__title">
-            Featured <span className="space-projects__title-gradient">Projects</span>
-          </h2>
-          <p className="space-projects__subtitle">
-            A focused selection of backend and full-stack work, with implemented features and verified repository links where available.
-          </p>
+          <h2 className="space-projects__title">Projects <span className="space-projects__title-gradient">I’ve Worked On</span></h2>
+          <p className="space-projects__subtitle">Projects from my Yuyi and Megatrend roles, followed by freelance and personal work.</p>
         </motion.div>
 
-        <div className="space-projects__grid">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+        <section className="space-work-group" aria-labelledby="experience-heading">
+          <div className="space-work-group__heading">
+            <span className="space-work-group__eyebrow">Professional projects</span>
+            <h3 id="experience-heading">Projects by employer</h3>
+          </div>
+          {companyProjects.map((group) => <div className="space-company-projects" key={group.company}><div className="space-company-projects__heading"><h4>{group.company}</h4><span>{group.period}</span></div><div className="space-projects__grid">{group.projects.map((project, index) => <ProjectCard key={project.id} project={{ ...project, color: group.color }} index={index} />)}</div></div>)}
+        </section>
+        <section className="space-work-group" aria-labelledby="freelance-heading">
+          <div className="space-work-group__heading">
+            <span className="space-work-group__eyebrow">Client work</span>
+            <h3 id="freelance-heading">Freelance projects</h3>
+            <p>Ongoing full-stack product development and client storefront work.</p>
+          </div>
+          <div className="space-projects__grid">
+            <ProjectCard project={{ id: 'mistygo', title: 'MistyGo · Hotel Supply & Food Marketplace', description: 'Ongoing multi-platform marketplace for hotels, restaurants, suppliers and delivery staff, with a Django REST API, Flutter mobile app and React website.', features: ['JWT authentication and role access for Superadmin, Admin, Delivery and Hotel users', 'Product catalogue, inventory, cart and checkout', 'Order and delivery workflows with Razorpay payment status tracking'], tags: ['Django REST Framework', 'Flutter', 'React', 'MySQL', 'Razorpay'], status: 'Ongoing', github: 'https://github.com/dataforgeailabs-ai/Product_Mart/tree/live', website: 'https://mistygo.vercel.app/', color: '#10b981' }} index={0} />
+            <ProjectCard project={{ id: 'spice-basket', title: 'Spice Basket', description: 'A heritage-style branded spice storefront for a family farm in Idukki.', features: ['Branded storefront for a family farm', 'Laravel and Blade implementation'], tags: ['Laravel', 'Blade'], github: 'https://github.com/avinash529/spice-basket', color: '#f59e0b' }} index={1} />
+          </div>
+        </section>
+
+        <section className="space-work-group" aria-labelledby="personal-heading">
+          <div className="space-work-group__heading">
+            <span className="space-work-group__eyebrow">Independent builds</span>
+            <h3 id="personal-heading">Personal projects</h3>
+          </div>
+          <div className="space-projects__grid">
+            {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+          </div>
+        </section>
       </div>
     </section>
   );
 }
+
